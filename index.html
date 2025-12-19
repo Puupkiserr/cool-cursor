@@ -1,0 +1,139 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom Gaming Cursor</title>
+    <style>
+        /* 1. RESET & BASIC STYLES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #1a1a1a;
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            
+            /* CRITICAL: Hides the default system cursor */
+            cursor: none; 
+        }
+
+        /* 2. THE CUSTOM CURSOR */
+        #game-cursor {
+            position: fixed; /* Fixed ensures it stays relative to the screen, not the page scroll */
+            z-index: 9999;   /* Ensures it sits on top of everything */
+            pointer-events: none; /* CRITICAL: Allows clicks to pass through to elements below */
+            
+            /* Styling the placeholder emoji cursor */
+            font-size: 40px; 
+            
+            /* Center the "hotspot" of the cursor */
+            transform: translate(-50%, -50%); 
+            
+            /* Optional: Add a slight transition for a "floaty" feel, 
+               or remove 'transition' for instant 1:1 response */
+            transition: transform 0.1s ease-out; 
+        }
+
+        /* Animation class for when mouse is clicked */
+        #game-cursor.attacking {
+            transform: translate(-50%, -50%) rotate(-45deg) scale(1.2);
+        }
+
+        /* 3. PAGE CONTENT (Demo Elements) */
+        .container {
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            color: #00ffcc;
+            text-shadow: 0 0 20px rgba(0, 255, 204, 0.5);
+        }
+
+        p {
+            margin-bottom: 40px;
+            color: #cccccc;
+        }
+
+        .game-btn {
+            background: transparent;
+            border: 2px solid #00ffcc;
+            color: #00ffcc;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            font-weight: bold;
+            cursor: none; /* Ensure cursor stays hidden on hover */
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        /* Hover effect to demonstrate interaction */
+        .game-btn:hover {
+            background: #00ffcc;
+            color: #1a1a1a;
+            box-shadow: 0 0 30px #00ffcc;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="game-cursor">⚔️</div>
+
+    <div class="container">
+        <h1>Quest Awaits</h1>
+        <p>Move your mouse to wield the blade. Click to attack.</p>
+        <button class="game-btn">Start Game</button>
+    </div>
+
+    <script>
+        // 1. Select the cursor element
+        const cursor = document.getElementById('game-cursor');
+
+        // 2. Track Mouse Movement
+        document.addEventListener('mousemove', (e) => {
+            // e.clientX = Mouse X position relative to the viewport
+            // e.clientY = Mouse Y position relative to the viewport
+            
+            // Update the CSS position
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        // 3. Add Click Animation (Attack/Shoot)
+        document.addEventListener('mousedown', () => {
+            cursor.classList.add('attacking');
+        });
+
+        document.addEventListener('mouseup', () => {
+            cursor.classList.remove('attacking');
+        });
+
+        // 4. (Optional) Hover effects for specific elements
+        // This adds a special class to the cursor when hovering over buttons
+        const buttons = document.querySelectorAll('button');
+        
+        buttons.forEach(btn => {
+            btn.addEventListener('mouseenter', () => {
+                cursor.style.filter = "drop-shadow(0 0 10px gold)"; // Glow effect
+            });
+            btn.addEventListener('mouseleave', () => {
+                cursor.style.filter = "none";
+            });
+        });
+    </script>
+</body>
+</html>
+
